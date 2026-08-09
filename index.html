@@ -1,0 +1,1939 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>START TRAINING | Muscle Guide</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #090909;
+    color: white;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 7%;
+
+    background: rgba(0,0,0,.95);
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: #ff3c00;
+}
+
+.logo span {
+    color: white;
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ff3c00;
+}
+
+.menu {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 120px 8% 70px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #000 10%,
+            rgba(0,0,0,.75),
+            rgba(0,0,0,.25)
+        ),
+        url("https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1800&q=80")
+        center/cover;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 9vw, 100px);
+    line-height: .9;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.hero h1 span {
+    color: #ff3c00;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 25px 0;
+    color: #ddd;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+
+    background: #ff3c00;
+    color: white;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    border-radius: 4px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    color: black;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   GENERAL
+========================= */
+
+section {
+    padding: 90px 8%;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.title h2 {
+    font-size: 45px;
+    text-transform: uppercase;
+}
+
+.title h2 span {
+    color: #ff3c00;
+}
+
+.title p {
+    color: #aaa;
+    margin-top: 10px;
+}
+
+/* =========================
+   START TRAINING
+========================= */
+
+.start {
+    background: #101010;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.step {
+    background: #181818;
+    padding: 30px;
+    border: 1px solid #292929;
+    text-align: center;
+}
+
+.step-number {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 20px;
+
+    background: #ff3c00;
+    border-radius: 50%;
+
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.step h3 {
+    margin-bottom: 10px;
+}
+
+.step p {
+    color: #aaa;
+}
+
+/* =========================
+   MUSCLE GUIDE
+========================= */
+
+.muscles {
+    background: #080808;
+}
+
+.muscle-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.muscle-card {
+    background: #151515;
+    border: 1px solid #292929;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.muscle-card:hover {
+    transform: translateY(-7px);
+    border-color: #ff3c00;
+}
+
+.muscle-image {
+    height: 230px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 80px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #222,
+            #101010
+        );
+}
+
+.muscle-info {
+    padding: 25px;
+}
+
+.muscle-info h3 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.muscle-info h3 span {
+    color: #ff3c00;
+}
+
+.muscle-info p {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.exercise {
+    padding: 12px 0;
+    border-top: 1px solid #292929;
+}
+
+.exercise strong {
+    display: block;
+    color: white;
+}
+
+.exercise small {
+    color: #999;
+}
+
+/* =========================
+   WORKOUT TABLE
+========================= */
+
+.workout {
+    background: #111;
+}
+
+.table-box {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #171717;
+}
+
+th {
+    background: #ff3c00;
+    color: white;
+    padding: 18px;
+    text-align: left;
+}
+
+td {
+    padding: 17px;
+    border-bottom: 1px solid #292929;
+    color: #ccc;
+}
+
+td:first-child {
+    color: white;
+    font-weight: bold;
+}
+
+/* =========================
+   TRAINING TIPS
+========================= */
+
+.tips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.tips h2 {
+    font-size: 48px;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.tips h2 span {
+    color: #ff3c00;
+}
+
+.tips p {
+    color: #aaa;
+    margin: 20px 0;
+    line-height: 1.8;
+}
+
+.tip-list {
+    background: #171717;
+    padding: 30px;
+    border: 1px solid #292929;
+}
+
+.tip {
+    padding: 15px 0;
+    border-bottom: 1px solid #292929;
+}
+
+.tip:last-child {
+    border-bottom: none;
+}
+
+.tip strong {
+    color: #ff3c00;
+}
+
+/* =========================
+   CTA
+========================= */
+
+.cta {
+    text-align: center;
+    background:
+        linear-gradient(
+            rgba(0,0,0,.7),
+            rgba(0,0,0,.8)
+        ),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=80")
+        center/cover;
+}
+
+.cta h2 {
+    font-size: 55px;
+    text-transform: uppercase;
+}
+
+.cta h2 span {
+    color: #ff3c00;
+}
+
+.cta p {
+    color: #ddd;
+    max-width: 650px;
+    margin: 20px auto 30px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #050505;
+    color: #777;
+}
+
+footer span {
+    color: #ff3c00;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 900px) {
+
+    nav ul {
+        position: absolute;
+        top: 65px;
+        left: 0;
+
+        width: 100%;
+
+        display: none;
+        flex-direction: column;
+
+        background: #080808;
+
+        padding: 25px;
+        text-align: center;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .steps {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .muscle-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .tips {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+
+    section {
+        padding: 70px 5%;
+    }
+
+    .hero {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .title h2 {
+        font-size: 35px;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .muscle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tips h2 {
+        font-size: 38px;
+    }
+
+    .cta h2 {
+        font-size: 40px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <div class="logo">
+        START<span>TRAINING</span>
+    </div>
+
+    <div class="menu" onclick="toggleMenu()">
+        ☰
+    </div>
+
+    <ul id="navMenu">
+
+        <li>
+            <a href="https://luckyzx8530-cyber.github.io/Body/">Home</a>
+        </li>
+
+        <li>
+            <a href="#start">Start</a>
+        </li>
+
+        <li>
+            <a href="#muscles">Muscles</a>
+        </li>
+
+        <li>
+            <a href="#workout">Workout</a>
+        </li>
+
+        <li>
+            <a href="#tips">Tips</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            START<br>
+            <span>YOUR</span><br>
+            TRAINING
+        </h1>
+
+        <p>
+            Learn how to train every major muscle group.
+            Start with the basics, choose the right exercises,
+            and build your strength step by step.
+        </p>
+
+        <a href="#muscles" class="btn">
+            EXPLORE MUSCLES →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     START TRAINING
+========================= -->
+
+<section class="start" id="start">
+
+    <div class="title">
+
+        <h2>
+            How To <span>Start</span>
+        </h2>
+
+        <p>
+            Follow these four simple steps.
+        </p>
+
+    </div>
+
+
+    <div class="steps">
+
+        <div class="step">
+
+            <div class="step-number">
+                01
+            </div>
+
+            <h3>
+                Choose Your Goal
+            </h3>
+
+            <p>
+                Decide whether your main goal is
+                muscle growth, strength, fitness or
+                general health.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                02
+            </div>
+
+            <h3>
+                Learn Technique
+            </h3>
+
+            <p>
+                Learn proper exercise form before
+                increasing the amount of weight.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                03
+            </div>
+
+            <h3>
+                Train Consistently
+            </h3>
+
+            <p>
+                Follow a regular training schedule
+                and give your body time to adapt.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                04
+            </div>
+
+            <h3>
+                Recover
+            </h3>
+
+            <p>
+                Rest, sleep and eat well so your body
+                can recover between workouts.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MUSCLE GUIDE
+========================= -->
+
+<section class="muscles" id="muscles">
+
+    <div class="title">
+
+        <h2>
+            Muscle <span>Guide</span>
+        </h2>
+
+        <p>
+            Learn what exercises you can use for each
+            major muscle group.
+        </p>
+
+    </div>
+
+
+    <div class="muscle-grid">
+
+
+        <!-- CHEST -->
+
+        <div class="muscle-card">
+
+            <div class="muscle-image">
+                🫀
+            </div>
+
+            <div class="muscle-info">
+
+                <h3>
+                    <span>01.</span> Chest
+                </h3>
+
+                <p>
+                    Focus on pushing movements to
+                    train the chest muscles.
+                </p>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Bench Press
+                    </strong>
+
+                    <small>
+                        3 sets × 8–12 reps
+                    </small>
+
+                </div>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Push-Ups
+                    </strong>
+
+                    <small>
+                        3 sets × 8–15 reps
+                    </small>
+
+                </div>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Dumbbell Fly
+                    </strong>
+
+                    <small>
+                        3 sets × 10–15 reps
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BACK -->
+
+        <div class="muscle-card">
+
+            <div class="muscle-image">
+                🦾
+            </div>
+
+            <div class="muscle-info">
+
+                <h3>
+                    <span>02.</span> Back
+                </h3>
+
+                <p>
+                    Use pulling movements to develop
+                    your upper and lower back.
+                </p>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Lat Pulldown
+                    </strong>
+
+                    <small>
+                        3 sets × 8–12 reps
+                    </small>
+
+                </div>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Seated Row
+                    </strong>
+
+                    <small>
+                        3 sets × 8–12 reps
+                    </small>
+
+                </div>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Pull-Ups
+                    </strong>
+
+                    <small>
+                        3 sets × 5–12 reps
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SHOULDERS -->
+
+        <div class="muscle-card">
+
+            <div class="muscle-image">
+                🏋️
+            </div>
+
+            <div class="muscle-info">
+
+                <h3>
+                    <span>03.</span> Shoulders
+                </h3>
+
+                <p>
+                    Train the front, side and rear
+                    portions of your shoulders.
+                </p>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Shoulder Press
+                    </strong>
+
+                    <small>
+                        3 sets × 8–12 reps
+                    </small>
+
+                </div>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Lateral Raise
+                    </strong>
+
+                    <small>
+                        3 sets × 10–15 reps
+                    </small>
+
+                </div>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Rear Delt Fly
+                    </strong>
+
+                    <small>
+                        3 sets × 10–15 reps
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ARMS -->
+
+        <div class="muscle-card">
+
+            <div class="muscle-image">
+                💪
+            </div>
+
+            <div class="muscle-info">
+
+                <h3>
+                    <span>04.</span> Arms
+                </h3>
+
+                <p>
+                    Train both the biceps and triceps
+                    for balanced arm development.
+                </p>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Bicep Curl
+                    </strong>
+
+                    <small>
+                        3 sets × 8–12 reps
+                    </small>
+
+                </div>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Hammer Curl
+                    </strong>
+
+                    <small>
+                        3 sets × 10–12 reps
+                    </small>
+
+                </div>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Tricep Pushdown
+                    </strong>
+
+                    <small>
+                        3 sets × 10–15 reps
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- LEGS -->
+
+        <div class="muscle-card">
+
+            <div class="muscle-image">
+                🦵
+            </div>
+
+            <div class="muscle-info">
+
+                <h3>
+                    <span>05.</span> Legs
+                </h3>
+
+                <p>
+                    Build your quads, hamstrings,
+                    glutes and calves.
+                </p>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Squat
+                    </strong>
+
+                    <small>
+                        3 sets × 6–12 reps
+                    </small>
+
+                </div>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Leg Press
+                    </strong>
+
+                    <small>
+                        3 sets × 8–12 reps
+                    </small>
+
+                </div>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Calf Raise
+                    </strong>
+
+                    <small>
+                        3 sets × 12–20 reps
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ABS -->
+
+        <div class="muscle-card">
+
+            <div class="muscle-image">
+                🔥
+            </div>
+
+            <div class="muscle-info">
+
+                <h3>
+                    <span>06.</span> Abs & Core
+                </h3>
+
+                <p>
+                    Strengthen your abdominal and core
+                    muscles with controlled exercises.
+                </p>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Plank
+                    </strong>
+
+                    <small>
+                        3 sets × 20–60 seconds
+                    </small>
+
+                </div>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Leg Raise
+                    </strong>
+
+                    <small>
+                        3 sets × 8–15 reps
+                    </small>
+
+                </div>
+
+
+                <div class="exercise">
+
+                    <strong>
+                        Crunch
+                    </strong>
+
+                    <small>
+                        3 sets × 10–20 reps
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     BEGINNER WORKOUT
+========================= -->
+
+<section class="workout" id="workout">
+
+    <div class="title">
+
+        <h2>
+            Beginner <span>Workout</span>
+        </h2>
+
+        <p>
+            A simple full-body routine to get started.
+        </p>
+
+    </div>
+
+
+    <div class="table-box">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Exercise
+                    </th>
+
+                    <th>
+                        Sets
+                    </th>
+
+                    <th>
+                        Reps
+                    </th>
+
+                    <th>
+                        Main Muscle
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+                        Squat
+                    </td>
+
+                    <td>
+                        3
+                    </td>
+
+                    <td>
+                        8–12
+                    </td>
+
+                    <td>
+                        Legs
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        Push-Up
+                    </td>
+
+                    <td>
+                        3
+                    </td>
+
+                    <td>
+                        8–15
+                    </td>
+
+                    <td>
+                        Chest
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        Lat Pulldown
+                    </td>
+
+                    <td>
+                        3
+                    </td>
+
+                    <td>
+                        8–12
+                    </td>
+
+                    <td>
+                        Back
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        Shoulder Press
+                    </td>
+
+                    <td>
+                        3
+                    </td>
+
+                    <td>
+                        8–12
+                    </td>
+
+                    <td>
+                        Shoulders
+                    </td>
+
+           <style>/* =========================
+   CSS ANIMATIONS
+========================= */
+
+/* Smooth page loading */
+body {
+    animation: pageLoad 1s ease;
+}
+
+@keyframes pageLoad {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================
+   HERO ANIMATION
+========================= */
+
+.hero-content {
+    animation: heroSlide 1.2s ease-out;
+}
+
+@keyframes heroSlide {
+
+    from {
+        opacity: 0;
+        transform: translateX(-80px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* Hero heading */
+.hero h1 {
+    animation: titleAppear 1.4s ease-out;
+}
+
+@keyframes titleAppear {
+
+    0% {
+        opacity: 0;
+        transform: scale(.8);
+    }
+
+    70% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================
+   BUTTON ANIMATION
+========================= */
+
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(255,255,255,.25);
+
+    transform: skewX(-25deg);
+
+    transition: .5s;
+}
+
+.btn:hover::before {
+    left: 120%;
+}
+
+
+/* Button floating animation */
+
+.hero .btn {
+    animation: buttonFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes buttonFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+.title {
+    animation: titleFade 1s ease both;
+}
+
+@keyframes titleFade {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   STEP CARDS
+========================= */
+
+.step {
+    animation: cardUp .8s ease both;
+}
+
+.step:nth-child(1) {
+    animation-delay: .1s;
+}
+
+.step:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.step:nth-child(3) {
+    animation-delay: .3s;
+}
+
+.step:nth-child(4) {
+    animation-delay: .4s;
+}
+
+@keyframes cardUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Step number animation */
+
+.step-number {
+    animation: numberPulse 2s infinite;
+}
+
+@keyframes numberPulse {
+
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(255,60,0,0);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(255,60,0,.6);
+    }
+}
+
+
+/* =========================
+   MUSCLE CARDS
+========================= */
+
+.muscle-card {
+    animation: muscleAppear .9s ease both;
+}
+
+.muscle-card:nth-child(1) {
+    animation-delay: .1s;
+}
+
+.muscle-card:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.muscle-card:nth-child(3) {
+    animation-delay: .3s;
+}
+
+.muscle-card:nth-child(4) {
+    animation-delay: .4s;
+}
+
+.muscle-card:nth-child(5) {
+    animation-delay: .5s;
+}
+
+.muscle-card:nth-child(6) {
+    animation-delay: .6s;
+}
+
+@keyframes muscleAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(60px) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* Muscle card hover */
+
+.muscle-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0,0,0,.5);
+}
+
+
+/* Muscle icon zoom */
+
+.muscle-image {
+    transition: .5s;
+}
+
+.muscle-card:hover .muscle-image {
+    transform: scale(1.08);
+}
+
+
+/* =========================
+   EXERCISE ANIMATION
+========================= */
+
+.exercise {
+    transition: .3s;
+}
+
+.exercise:hover {
+    padding-left: 12px;
+    border-left: 3px solid #ff3c00;
+}
+
+
+/* =========================
+   TABLE ROW ANIMATION
+========================= */
+
+tbody tr {
+    transition: .3s;
+}
+
+tbody tr:hover {
+    background: #222;
+    transform: scale(1.01);
+}
+
+
+/* =========================
+   TRAINING TIPS
+========================= */
+
+.tip {
+    transition: .4s;
+}
+
+.tip:hover {
+    padding-left: 20px;
+    background: #202020;
+}
+
+.tip strong {
+    transition: .3s;
+}
+
+.tip:hover strong {
+    color: white;
+}
+
+
+/* =========================
+   CTA ANIMATION
+========================= */
+
+.cta h2 {
+    animation: ctaZoom 1.2s ease;
+}
+
+@keyframes ctaZoom {
+
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================
+   ORANGE TEXT GLOW
+========================= */
+
+.hero h1 span,
+.title h2 span,
+.tips h2 span,
+.cta h2 span {
+    animation: orangeGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes orangeGlow {
+
+    from {
+        text-shadow: 0 0 5px rgba(255,60,0,.2);
+    }
+
+    to {
+        text-shadow:
+            0 0 10px rgba(255,60,0,.6),
+            0 0 25px rgba(255,60,0,.35);
+    }
+}
+
+
+/* =========================
+   NAVBAR ANIMATION
+========================= */
+
+nav {
+    animation: navDown .8s ease;
+}
+
+@keyframes navDown {
+
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    animation: logoPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+
+    0%, 100% {
+        text-shadow: 0 0 0 rgba(255,60,0,0);
+    }
+
+    50% {
+        text-shadow: 0 0 15px rgba(255,60,0,.6);
+    }
+}
+
+
+/* =========================
+   CTA BACKGROUND ZOOM
+========================= */
+
+.cta {
+    overflow: hidden;
+    position: relative;
+}
+
+.cta::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: inherit;
+
+    z-index: -1;
+
+    animation: backgroundZoom 15s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundZoom {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.12);
+    }
+}
+
+
+/* Keep CTA content above background */
+
+.cta h2,
+.cta p,
+.cta .btn {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================
+   MOBILE ANIMATION
+========================= */
+
+@media(max-width: 600px) {
+
+    .hero-content {
+        animation: mobileHero 1s ease;
+    }
+
+    @keyframes mobileHero {
+
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+}
+
+
+/* =========================
+   REDUCE MOTION ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}</style><script>/* =========================
+   SCROLL REVEAL ANIMATION
+========================= */
+
+const animatedElements = document.querySelectorAll(
+    ".title, .step, .muscle-card, .tip, .table-box, .tips, .cta"
+);
+
+const observer = new IntersectionObserver(
+    function(entries) {
+
+        entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+
+animatedElements.forEach(function(element) {
+
+    element.classList.add("hidden");
+
+    observer.observe(element);
+
+});
+
+
+/* =========================
+   ACTIVE NAVIGATION
+========================= */
+
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll("nav ul a");
+
+window.addEventListener("scroll", function() {
+
+    let currentSection = "";
+
+    sections.forEach(function(section) {
+
+        const sectionTop = section.offsetTop - 150;
+        const sectionHeight = section.offsetHeight;
+
+        if (
+            window.scrollY >= sectionTop &&
+            window.scrollY < sectionTop + sectionHeight
+        ) {
+
+            currentSection = section.getAttribute("id");
+
+        }
+
+    });
+
+
+    navLinks.forEach(function(link) {
+
+        link.classList.remove("active");
+
+        if (
+            link.getAttribute("href") === "#" + currentSection
+        ) {
+
+            link.classList.add("active");
+
+        }
+
+    });
+
+});
+
+
+/* =========================
+   COUNTER ANIMATION
+========================= */
+
+function animateCounter(element, target, duration) {
+
+    let start = 0;
+
+    const startTime = performance.now();
+
+    function updateCounter(currentTime) {
+
+        const progress =
+            Math.min(
+                (currentTime - startTime) / duration,
+                1
+            );
+
+        const value =
+            Math.floor(progress * target);
+
+        element.textContent = value;
+
+        if (progress < 1) {
+
+            requestAnimationFrame(updateCounter);
+
+        } else {
+
+            element.textContent = target;
+
+        }
+
+    }
+
+    requestAnimationFrame(updateCounter);
+}
+
+
+/* =========================
+   TRAINING PROGRESS
+========================= */
+
+const progressBars =
+    document.querySelectorAll(".progress-bar");
+
+const progressObserver =
+    new IntersectionObserver(
+        function(entries) {
+
+            entries.forEach(function(entry) {
+
+                if (entry.isIntersecting) {
+
+                    const progress =
+                        entry.target.dataset.progress;
+
+                    entry.target.style.width =
+                        progress + "%";
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.3
+        }
+    );
+
+
+progressBars.forEach(function(bar) {
+
+    progressObserver.observe(bar);
+
+});
+
+
+/* =========================
+   BUTTON RIPPLE EFFECT
+========================= */
+
+document.querySelectorAll(".btn").forEach(function(button) {
+
+    button.addEventListener("click", function(event) {
+
+        const ripple =
+            document.createElement("span");
+
+        ripple.classList.add("ripple");
+
+        const rect =
+            button.getBoundingClientRect();
+
+        const x =
+            event.clientX - rect.left;
+
+        const y =
+            event.clientY - rect.top;
+
+        ripple.style.left = x + "px";
+        ripple.style.top = y + "px";
+
+        button.appendChild(ripple);
+
+        setTimeout(function() {
+
+            ripple.remove();
+
+        }, 600);
+
+    });
+
+});
+
+
+/* =========================
+   MUSCLE CARD CLICK EFFECT
+========================= */
+
+document.querySelectorAll(".muscle-card").forEach(function(card) {
+
+    card.addEventListener("click", function() {
+
+        card.classList.toggle("selected");
+
+    });
+
+});
+
+
+/* =========================
+   SCROLL TO TOP BUTTON
+========================= */
+
+const topButton =
+    document.createElement("button");
+
+topButton.innerHTML = "↑";
+
+topButton.id = "topButton";
+
+document.body.appendChild(topButton);
+
+
+window.addEventListener("scroll", function() {
+
+    if (window.scrollY > 500) {
+
+        topButton.classList.add("visible");
+
+    } else {
+
+        topButton.classList.remove("visible");
+
+    }
+
+});
+
+
+topButton.addEventListener("click", function() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});</script>
